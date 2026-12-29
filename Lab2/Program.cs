@@ -77,7 +77,7 @@ namespace Lab2
                 Console.WriteLine("  - " + article.ToString());
             }
 
-            Console.WriteLine("\nСтатьи, в названии которых есть \"азёры\" или \"Палесся\":");
+            Console.WriteLine("\nСтатьи, в названии которых есть \"Палесся\":");
             foreach (Article article in copy.ArticlesWithTitleContaining("Палесся"))
             {
                 Console.WriteLine("  - " + article.ToString());
