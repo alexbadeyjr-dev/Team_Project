@@ -1,4 +1,5 @@
 using System;
+using System.Globalization;
 using System.Text;
 
 namespace Lab1
@@ -9,6 +10,7 @@ namespace Lab1
         {
             Console.OutputEncoding = Encoding.UTF8;
             Console.InputEncoding = Encoding.UTF8;
+            CultureInfo.CurrentCulture = new CultureInfo("ru-RU");
 
             Console.WriteLine("=== Лабораторная работа №1, вариант 2 ===");
 
@@ -47,6 +49,75 @@ namespace Lab1
             Console.WriteLine("  ToShortString: " + author.ToShortString());
             author.BirthYear = 2003;
             Console.WriteLine("  после BirthYear = 2003: " + author.ToString());
+
+            CompareArrays();
+        }
+
+        static void CompareArrays()
+        {
+            Console.WriteLine("\n=== Сравнение времени работы с массивами Article ===");
+            Console.Write("Введите число строк и число столбцов через пробел, запятую или точку с запятой: ");
+            string input = Console.ReadLine();
+            if (input == null)
+            {
+                input = "";
+            }
+
+            char[] separators = { ' ', ',', ';' };
+            string[] parts = input.Split(separators, StringSplitOptions.RemoveEmptyEntries);
+            int nrow = int.Parse(parts[0]);
+            int ncolumn = int.Parse(parts[1]);
+            int total = nrow * ncolumn;
+
+            Article[] line = new Article[total];
+            Article[,] table = new Article[nrow, ncolumn];
+            Article[][] steps = new Article[nrow][];
+
+            for (int i = 0; i < total; i++)
+            {
+                line[i] = new Article();
+            }
+            for (int row = 0; row < nrow; row++)
+            {
+                steps[row] = new Article[ncolumn];
+                for (int col = 0; col < ncolumn; col++)
+                {
+                    table[row, col] = new Article();
+                    steps[row][col] = new Article();
+                }
+            }
+
+            int start = Environment.TickCount;
+            for (int i = 0; i < total; i++)
+            {
+                line[i].Rating = 5.0;
+            }
+            int lineTime = Environment.TickCount - start;
+
+            start = Environment.TickCount;
+            for (int row = 0; row < nrow; row++)
+            {
+                for (int col = 0; col < ncolumn; col++)
+                {
+                    table[row, col].Rating = 5.0;
+                }
+            }
+            int tableTime = Environment.TickCount - start;
+
+            start = Environment.TickCount;
+            for (int row = 0; row < nrow; row++)
+            {
+                for (int col = 0; col < ncolumn; col++)
+                {
+                    steps[row][col].Rating = 5.0;
+                }
+            }
+            int stepsTime = Environment.TickCount - start;
+
+            Console.WriteLine("nrow = " + nrow + ", ncolumn = " + ncolumn + ", всего элементов: " + total);
+            Console.WriteLine("Одномерный массив:            " + lineTime + " мс");
+            Console.WriteLine("Двумерный прямоугольный:      " + tableTime + " мс");
+            Console.WriteLine("Двумерный ступенчатый:        " + stepsTime + " мс");
         }
     }
 }
