@@ -119,7 +119,7 @@ namespace Lab2
             return text;
         }
 
-        public override string ToShortString()
+        public virtual string ToShortString()
         {
             return "Журнал \"" + editionName + "\", периодичность " + frequency +
                    ", выход " + releaseDate.ToShortDateString() + ", тираж " + circulation +
