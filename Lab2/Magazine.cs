@@ -3,7 +3,7 @@ using System.Collections;
 
 namespace Lab2
 {
-    class Magazine : Edition, IRateAndCopy
+    class Magazine : Edition, IRateAndCopy, IEnumerable
     {
         private Frequency frequency;
         private ArrayList editors;
@@ -124,6 +124,81 @@ namespace Lab2
             return "Журнал \"" + editionName + "\", периодичность " + frequency +
                    ", выход " + releaseDate.ToShortDateString() + ", тираж " + circulation +
                    ", средний рейтинг " + Rating.ToString("0.00");
+        }
+
+        // статьи с рейтингом больше заданного
+        public IEnumerable ArticlesWithRatingAbove(double minRating)
+        {
+            foreach (Article article in articles)
+            {
+                if (article.Rating > minRating)
+                {
+                    yield return article;
+                }
+            }
+        }
+
+        // статьи, в названии которых встречается заданная строка
+        public IEnumerable ArticlesWithTitleContaining(string text)
+        {
+            foreach (Article article in articles)
+            {
+                if (article.Title.Contains(text))
+                {
+                    yield return article;
+                }
+            }
+        }
+
+        // статьи, авторы которых являются редакторами журнала
+        public IEnumerable ArticlesByEditors()
+        {
+            foreach (Article article in articles)
+            {
+                if (IsAuthorEditor(article.Author))
+                {
+                    yield return article;
+                }
+            }
+        }
+
+        // редакторы, у которых нет статей в журнале
+        public IEnumerable EditorsWithoutArticles()
+        {
+            foreach (Person editor in editors)
+            {
+                bool hasArticle = false;
+                foreach (Article article in articles)
+                {
+                    if (article.Author == editor)
+                    {
+                        hasArticle = true;
+                        break;
+                    }
+                }
+                if (!hasArticle)
+                {
+                    yield return editor;
+                }
+            }
+        }
+
+        private bool IsAuthorEditor(Person author)
+        {
+            foreach (Person editor in editors)
+            {
+                if (editor == author)
+                {
+                    return true;
+                }
+            }
+            return false;
+        }
+
+        // foreach по журналу выдаёт статьи, авторы которых не являются редакторами
+        public IEnumerator GetEnumerator()
+        {
+            return new MagazineEnumerator(articles, editors);
         }
     }
 }
